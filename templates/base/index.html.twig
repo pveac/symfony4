@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block body %}
+    <h1>Склад</h1>
+
+    <ul>
+        <li><a href="{{ path('item_index') }}">Товары</a></li>
+        <li><a href="{{ path('warehouse_index') }}">Склады</a></li>
+    </ul>
+{% endblock %}

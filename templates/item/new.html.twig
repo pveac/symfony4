@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Создать товар{% endblock %}
+
+{% block body %}
+    <h1>Создать товар</h1>
+
+    {% if warehouses is empty %}
+        <p>Нельзя добавить товар без склада. Сначала создайте склад.</p>
+    {% else %}
+        {% if error %}
+            <p class="errors">{{ error }}</p>
+        {% endif %}
+
+        <form method="post" action="{{ path('item_new') }}">
+            <div>
+                <label for="name">Название</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div>
+                <label for="description">Описание</label>
+                <textarea id="description" name="description" rows="4" required></textarea>
+            </div>
+
+            <div>
+                <label for="price">Цена (руб.)</label>
+                <input type="number" id="price" name="price" step="0.01" required>
+            </div>
+
+            <div>
+                <label for="weight">Вес (кг)</label>
+                <input type="number" id="weight" name="weight" step="0.01" required>
+            </div>
+
+            <div>
+                <label for="warehouse_id">Склад</label>
+                <select id="warehouse_id" name="warehouse_id" required>
+                    {% for warehouse in warehouses %}
+                        <option value="{{ warehouse.id }}">{{ warehouse.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit">Добавить</button>
+        </form>
+    {% endif %}
+{% endblock %}

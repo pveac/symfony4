@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Товары{% endblock %}
+
+{% block body %}
+    <h1>Товары</h1>
+
+    <p><a href="{{ path('item_new') }}"><button type="button">Создать</button></a></p>
+
+    {% if items is empty %}
+        <p>Пусто</p>
+    {% else %}
+        <table>
+            <thead>
+            <tr>
+                <th>Название</th>
+                <th>Описание</th>
+                <th>Цена (руб.)</th>
+                <th>Вес (кг)</th>
+                <th>Склад</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for item in items %}
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.description }}</td>
+                    <td>{{ item.price }}</td>
+                    <td>{{ item.weight }}</td>
+                    <td>{{ item.warehouse.name }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}
